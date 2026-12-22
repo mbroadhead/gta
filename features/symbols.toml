@@ -1,0 +1,8 @@
+about = "functions, classes, types"
+prefix = "@"
+needs = ["rg"]
+list = '''
+rg -n -H --no-heading --color=never -e '^\s*(export\s+)?(async\s+)?(def|class|module|function|func|fn|interface|type|struct|enum|trait|impl)\s+\w' "$top"
+'''
+match = '^(?<file>.+?):(?<line>\d+):'
+kind = "file"

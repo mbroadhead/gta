@@ -1,0 +1,43 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        fzf: ["0.51.0", latest] # the oldest we support, and the newest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tmux zsh ripgrep fd-find
+          # Ubuntu's nvim is too old for the plugin
+          mkdir "$RUNNER_TEMP/nvim"
+          curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz |
+            tar xz -C "$RUNNER_TEMP/nvim" --strip-components=1
+          echo "$RUNNER_TEMP/nvim/bin" >>"$GITHUB_PATH"
+      - if: runner.os == 'macOS'
+        run: brew install tmux ripgrep fd neovim
+      - run: |
+          go install github.com/junegunn/fzf@${{ matrix.fzf }}
+          echo "$(go env GOPATH)/bin" >>"$GITHUB_PATH"
+      - run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - run: go vet ./...
+      - run: go test -v . | tee "$RUNNER_TEMP/out"
+      - name: No test was skipped
+        run: "! grep -e '--- SKIP' \"$RUNNER_TEMP/out\""

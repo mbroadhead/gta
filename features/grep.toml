@@ -1,0 +1,7 @@
+about = "live search in file contents"
+prefix = "#"
+needs = ["rg"]
+live = true
+list = 'rg -n -H --no-heading --color=never --smart-case -- "$query" "$top"'
+match = '^(?<file>.+?):(?<line>\d+):'
+kind = "file"

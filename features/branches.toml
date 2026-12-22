@@ -1,0 +1,11 @@
+about = "branches, newest first"
+prefix = "%"
+needs = ["git"]
+# %(symref) leaves out origin/HEAD, as a blank line; --exclude would need git 2.42
+list = '''
+git rev-parse --git-dir >/dev/null || exit 1
+for r in refs/heads refs/remotes; do
+  git for-each-ref --sort=-committerdate --format='%(if)%(symref)%(then)%(else)%(refname:short)%(end)' $r
+done
+'''
+preview = 'git --no-pager log --oneline --color=always -20 --end-of-options "$item" --'

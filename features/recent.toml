@@ -1,0 +1,7 @@
+about = "nvim's recent files"
+needs = ["nvim"]
+kind = "file"
+list = '''
+nvim --headless -u NONE -c 'call writefile(v:oldfiles, "/dev/stdout")' -c 'qa!' |
+  while IFS= read -r f; do if [ -f "$f" ]; then printf '%s\n' "$f"; fi; done
+'''

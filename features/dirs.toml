@@ -1,0 +1,4 @@
+about = "recent directories"
+needs = ["zoxide"]
+list = "zoxide query -l"
+kind = "dir"

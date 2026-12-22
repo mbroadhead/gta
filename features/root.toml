@@ -1,0 +1,4 @@
+about = "everything under /"
+prefix = "/"
+kind = "path"
+list = 'if [ "$(uname)" = Darwin ]; then fd -H -E .git -E Library . /; else fd -H -E .git . /; fi'

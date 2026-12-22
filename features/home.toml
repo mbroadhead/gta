@@ -1,0 +1,10 @@
+about = "everything under your home folder"
+prefix = "~"
+kind = "path"
+# Skipping ~/Library on macOS avoids "would like to access data from other apps" prompts
+list = '''
+{
+  zoxide query -l 2>/dev/null | sed 's|$|/|'
+  if [ "$(uname)" = Darwin ]; then fd -H -E .git -E Library . ~; else fd -H -E .git . ~; fi
+} | awk '!seen[$0]++'
+'''

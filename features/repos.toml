@@ -1,0 +1,5 @@
+about = "ghq repos"
+prefix = ">"
+needs = ["ghq"]
+list = "ghq list -p"
+kind = "dir"

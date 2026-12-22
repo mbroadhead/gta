@@ -1,0 +1,10 @@
+about = "files in this repo, or under this directory"
+kind = "path"
+# -z: without it git escapes names with accents, quotes or backslashes
+list = '''
+if [ "$only" = dir ]; then fd -H -t d -E .git
+elif git rev-parse --show-toplevel >/dev/null 2>&1; then
+  git ls-files -z -co --exclude-standard -- :/ | LC_ALL=C tr '\0' '\n'
+else fd -H -t f -E .git
+fi
+'''

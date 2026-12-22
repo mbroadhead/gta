@@ -1,0 +1,8 @@
+about = "every feature, including those without a prefix"
+prefix = "?"
+list = '"$GTA_SELF" features'
+match = '^(?<name>\S+)'
+preview = '"$GTA_SELF" show "$name"'
+
+[keys]
+enter = { go = "$name" }

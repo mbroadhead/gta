@@ -1,0 +1,14 @@
+about = "GitHub pull requests, newest first"
+prefix = "&"
+needs = ["gh"]
+list = '''
+gh pr list --state all --limit 300 --json number,title,author,url \
+  --template '{{range .}}#{{.number}}  {{.title}}  (@{{.author.login}})  {{.url}}{{"\n"}}{{end}}'
+'''
+match = '^#(?<number>\d+) .* (?<url>\S+)$'
+preview = 'GH_FORCE_TTY=1 gh pr view "$number"'
+
+[keys]
+enter = { insert = "PR #$number" }
+ctrl-o = { insert = "[PR #$number]($url)" }
+ctrl-y = { copy = "[PR #$number]($url)" }

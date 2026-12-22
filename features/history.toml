@@ -1,0 +1,4 @@
+about = "shell history"
+prefix = "!"
+kind = "command"
+list = 'cat "$GTA_HIST"'
