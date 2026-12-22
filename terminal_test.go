@@ -331,6 +331,7 @@ func TestZshWidget(t *testing.T) {
 	if !have("zsh") {
 		t.Skip("zsh not installed")
 	}
+	x.write(".zshenv", "skip_global_compinit=1\n") // Ubuntu's /etc/zsh/zshrc can stop to ask a question
 	x.write(".zshrc", "alias gta='echo ALIAS'\nPS1='%1~ %% '\nEDITOR='echo EDIT'\neval \"$(command gta init zsh)\"\n")
 	x.env = append(x.env, "ZDOTDIR="+x.dir, "GTA_HIST=")
 	open := func(line string) {
